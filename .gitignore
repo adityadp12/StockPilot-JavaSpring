@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+target/
+data/
+*.log
+
+node_modules/
+.pnpm-store/
+dist/
+.env
+.env.local

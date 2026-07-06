@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: stockpilot-api
+  datasource:
+    url: jdbc:h2:file:./data/stockpilot;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  profiles:
+    group:
+      postgres: postgres
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-before-production-change-this-secret}
+    expiration-minutes: 1440
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+
+logging:
+  level:
+    com.neurogine.inventory: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/stockpilot}
+    username: ${DB_USERNAME:stockpilot}
+    password: ${DB_PASSWORD:stockpilot}
+    driver-class-name: org.postgresql.Driver

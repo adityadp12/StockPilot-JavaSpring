@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: stockpilot-postgres
+    environment:
+      POSTGRES_DB: stockpilot
+      POSTGRES_USER: stockpilot
+      POSTGRES_PASSWORD: stockpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - stockpilot-data:/var/lib/postgresql/data
+
+volumes:
+  stockpilot-data:
